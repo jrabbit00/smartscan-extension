@@ -42,3 +42,5 @@ Scan any product page → get its scannable barcode + UPC → compare prices acr
 - `config.js` — API keys (all optional)
 - `lib/JsBarcode.all.min.js` — barcode rendering (bundled, offline)
 - `icons/` — placeholder icons (replace before store submission)
+
+**Privacy policy:** https://jrabbit00.github.io/smartscan-extension/privacy.html

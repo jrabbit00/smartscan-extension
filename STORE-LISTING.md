@@ -55,7 +55,7 @@ SmartScan is free. Later versions may add affiliate links (commission) or a paid
 **FEEDBACK**
 Found a bug or want a feature? Open the popup menu or email support (see privacy policy). Reviews help the extension grow.
 
-**Privacy:** SmartScan does not collect browsing history, passwords, location, or personal data. Page content is read only when you invoke the extension, and product title or UPC lookups go to UPCitemdb and Bing Shopping. Full privacy policy: [link to PRIVACY.pdf / GitHub Pages]
+**Privacy:** SmartScan does not collect browsing history, passwords, location, or personal data. Page content is read only when you invoke the extension, and product title or UPC lookups go to UPCitemdb and Bing Shopping. Full privacy policy: https://jrabbit00.github.io/smartscan-extension/privacy.html
 
 ---
 
