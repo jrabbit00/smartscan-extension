@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <span class="logo"><span class="dot"></span>SmartScan</span>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="savings" class="savings hidden">
+      <span>🔥</span><span id="savingsText"></span>
+    </div>
+
+    <div id="product" class="card hidden">
+      <div class="row">
+        <img id="pimg" class="thumb" alt="">
+        <div class="meta">
+          <div id="ptitle" class="title"></div>
+          <div id="pprice" class="price"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="barcodeCard" class="card hidden">
+      <div class="card-label">Barcode <button id="copyUpc" class="mini">copy UPC</button></div>
+      <div id="barcodeWrap"><svg id="barcode"></svg></div>
+      <div id="upc" class="upc"></div>
+    </div>
+
+    <div id="offersCard" class="card hidden">
+      <div class="card-label">Prices found <span id="offerCount" class="mini"></span></div>
+      <div id="offers"></div>
+    </div>
+
+    <div id="retailersCard" class="card hidden">
+      <div class="card-label">Compare everywhere</div>
+      <div id="retailers" class="retailer-grid"></div>
+    </div>
+
+    <div id="noProduct" class="card hidden">
+      No product detected on this page. Try a product page on a store site.
+    </div>
+  </div>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartScan — before / after</title>
+<style>
+  :root {
+    --em: #16a34e; --em-dark: #15803d; --em-light: #eaf7ee;
+    --coral: #ff6b4a; --ink: #0f172a; --muted: #6b7280;
+    --line: #e6ebe8; --canvas: #f4f7f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    background: #e9eeeb; color: var(--ink);
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .sub { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+  .row { display: flex; gap: 28px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .panel { width: 440px; }
+  .label {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+    margin: 0 0 10px 4px; display: flex; gap: 8px; align-items: center;
+  }
+  .label.before { color: #b45309; }
+  .label.after { color: #15803d; }
+  .tag {
+    font-size: 10px; padding: 2px 7px; border-radius: 999px; background: #fff;
+    border: 1px solid #d7ddd9; color: var(--muted); letter-spacing: 0; text-transform: none;
+  }
+  .browser {
+    background: #fff; border: 1px solid #d7ddd9; border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15,23,42,.12); overflow: hidden;
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 6px; padding: 9px 12px;
+    background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+  }
+  .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; display: block; }
+  .browser-bar span {
+    flex: 1; font-size: 10px; color: #64748b; background: #fff; border: 1px solid #e2e8f0;
+    border-radius: 6px; padding: 3px 8px; margin-left: 6px;
+  }
+  /* ---- popup frame ---- */
+  .popup {
+    background: var(--canvas); margin: 0; position: relative;
+  }
+  .popup.before-pop { width: 360px; margin: 0 auto; }
+  .popup.after-pop { width: 380px; margin: 0 auto; }
+  .pop-inner { padding: 14px; }
+  .p-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .p-logo { font-weight: 800; font-size: 16px; color: var(--em); }
+  .p-logo .dot { display: inline-block; width: 8px; height: 8px; background: var(--coral); border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .p-status { font-size: 11px; color: var(--muted); }
+  .p-savings {
+    background: linear-gradient(135deg, #d9482b 0%, #e85a3c 100%);
+    color: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 2px 8px rgba(217,72,43,.28);
+  }
+  .p-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+  .p-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted);
+    margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; font-weight: 700;
+  }
+  .mini {
+    font-size: 10px; border: 1px solid #d7ddd9; background: var(--canvas);
+    border-radius: 999px; padding: 3px 9px; cursor: pointer; color: #374151; font-weight: 600;
+  }
+  .p-row { display: flex; gap: 10px; align-items: center; }
+  .p-thumb {
+    width: 52px; height: 52px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--canvas); flex: 0 0 auto;
+    background-image:
+      linear-gradient(45deg, #e2e8e5 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8e5 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8e5 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8e5 75%);
+    background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+  .p-title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  .p-price { font-size: 16px; font-weight: 800; color: var(--em); margin-top: 3px; }
+  .p-price, .p-offer-price { font-variant-numeric: tabular-nums; }
+
+  /* barcode */
+  .p-barcode-wrap { text-align: center; margin: 6px 0 2px; }
+  .p-quiet { background: #fff; border: 1px solid #e6ebe8; border-radius: 10px; padding: 12px 14px; text-align: center; }
+  .p-bars {
+    height: 56px; display: flex; align-items: stretch; justify-content: center; gap: 1.5px;
+    margin: 0 auto; width: 220px;
+  }
+  .p-bars i { background: #111; display: block; }
+  .p-upc {
+    text-align: center; font-size: 12px; color: #374151; margin-top: 6px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .5px;
+  }
+
+  /* offers */
+  .p-offer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 4px; border-bottom: 1px solid #f0f3f1; font-size: 12.5px;
+  }
+  .p-offer:last-child { border-bottom: none; }
+  .p-offer .m { color: #374151; font-weight: 600; }
+  .p-offer-price { color: var(--em); font-weight: 800; font-size: 14px; }
+  .p-offer.lowest {
+    background: var(--em-light); border-radius: 8px; padding: 8px 6px; margin: 2px 0;
+    border-bottom: none;
+  }
+  .p-offer.lowest .m { color: #14532d; }
+  .p-offer.lowest .p-offer-price { color: var(--em-dark); }
+  .p-pill {
+    font-size: 9px; font-weight: 800; letter-spacing: .6px; color: #fff; background: var(--em);
+    border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 1px;
+  }
+
+  /* manual UPC entry */
+  .noProductText { font-size: 12px; color: #374151; margin: 0 0 10px; line-height: 1.4; }
+  .fieldLabel { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .upcRow { display: flex; gap: 8px; }
+  .upcRow input {
+    flex: 1 1 auto; min-width: 0; padding: 8px 10px; font-size: 13px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .5px;
+    border: 1px solid #d7ddd9; border-radius: 10px; background: #fff; color: #0f172a;
+  }
+  .upcRow input:focus { outline: none; border-color: #16a34e; box-shadow: 0 0 0 3px rgba(22, 163, 78, 0.15); }
+  .hint { font-size: 10px; color: var(--muted); margin: 8px 0 0; }
+  .skeleton {
+    height: 34px; border-radius: 8px; margin-bottom: 6px;
+    background: linear-gradient(90deg, #eef2f0 25%, #f8faf9 50%, #eef2f0 75%);
+    background-size: 200% 100%; animation: shimmer 1.2s infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* retailer grid */
+  .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .p-retailer {
+    display: block; text-align: center; padding: 9px 6px; background: var(--em); color: #fff;
+    border-radius: 10px; font-size: 12.5px; text-decoration: none; font-weight: 700;
+  }
+  .notes { max-width: 900px; margin: 28px auto 0; }
+  .notes h2 { font-size: 15px; margin: 0 0 10px; }
+  .notes ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.6; color: #334155; }
+  .notes code { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; font-size: 12px; }
+  .foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+
+<h1>SmartScan — popup before / after</h1>
+<p class="sub">Same mock data, same layout. Only the polish items from the audit changed.</p>
+
+<div class="row">
+
+  <!-- BEFORE -->
+  <div class="panel">
+    <p class="label before">Before <span class="tag">360px wide</span></p>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>popup.html · 360px</span></div>
+      <div class="popup before-pop">
+        <div class="pop-inner">
+          <div class="p-header">
+            <span class="p-logo"><span class="dot"></span>SmartScan</span>
+            <span class="p-status">finding prices…</span>
+          </div>
+
+          <div class="p-savings">🔥 Save $3.00 (11%) — lowest: Walgreens</div>
+
+          <div class="p-card">
+            <div class="p-row">
+              <div class="p-thumb"></div>
+              <div>
+                <div class="p-title">JLab Go Pods ANC True Wireless Earbuds - Black</div>
+                <div class="p-price">$26.99 on this page</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Barcode <span class="mini">copy UPC</span></div>
+            <div class="p-barcode-wrap">
+              <div class="p-bars">
+                <i style="width:4px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i>
+                <i style="width:3px"></i><i style="width:7px"></i><i style="width:2px"></i><i style="width:5px"></i>
+                <i style="width:3px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i>
+                <i style="width:4px"></i><i style="width:8px"></i><i style="width:2px"></i><i style="width:3px"></i>
+                <i style="width:6px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:4px"></i>
+                <i style="width:2px"></i><i style="width:7px"></i><i style="width:3px"></i><i style="width:2px"></i>
+              </div>
+            </div>
+            <div class="p-upc">0 81011 90730 13</div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Prices found <span>(8 cheapest)</span></div>
+            <div class="p-offer lowest"><span class="m">Walgreens</span><span class="p-offer-price">$23.99</span></div>
+            <div class="p-offer"><span class="m">Dell.com</span><span class="p-offer-price">$24.99</span></div>
+            <div class="p-offer"><span class="m">Home Depot</span><span class="p-offer-price">$27.00</span></div>
+            <div class="p-offer"><span class="m">Office Depot</span><span class="p-offer-price">$28.99</span></div>
+            <div class="p-offer"><span class="m">Wal-Mart.com</span><span class="p-offer-price">$29.97</span></div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Compare everywhere</div>
+            <div class="p-grid" style="gap:7px">
+              <a class="p-retailer" href="#">Amazon</a>
+              <a class="p-retailer" href="#">eBay</a>
+              <a class="p-retailer" href="#">AliExpress</a>
+              <a class="p-retailer" href="#">Temu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="panel">
+    <p class="label after">After <span class="tag">380px wide</span></p>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>popup.html · 380px</span></div>
+      <div class="popup after-pop">
+        <div class="pop-inner">
+          <div class="p-header">
+            <span class="p-logo"><span class="dot"></span>SmartScan</span>
+            <span class="p-status">finding prices…</span>
+          </div>
+
+          <div class="p-savings">🔥 Save $3.00 (11%) — lowest: Walgreens</div>
+
+          <div class="p-card">
+            <div class="p-row">
+              <div class="p-thumb"></div>
+              <div>
+                <div class="p-title">JLab Go Pods ANC True Wireless Earbuds - Black</div>
+                <div class="p-price">$26.99 on this page</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Barcode <span class="mini">copy UPC</span></div>
+            <div class="p-quiet">
+              <div class="p-bars">
+                <i style="width:4px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i>
+                <i style="width:3px"></i><i style="width:7px"></i><i style="width:2px"></i><i style="width:5px"></i>
+                <i style="width:3px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i>
+                <i style="width:4px"></i><i style="width:8px"></i><i style="width:2px"></i><i style="width:3px"></i>
+                <i style="width:6px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:4px"></i>
+                <i style="width:2px"></i><i style="width:7px"></i><i style="width:3px"></i><i style="width:2px"></i>
+              </div>
+              <div class="p-upc">0 81011 90730 13</div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Prices found <span>(8 cheapest)</span></div>
+            <div class="p-offer lowest"><span class="m">Walgreens<span class="p-pill">LOWEST</span></span><span class="p-offer-price">$23.99</span></div>
+            <div class="p-offer"><span class="m">Dell.com</span><span class="p-offer-price">$24.99</span></div>
+            <div class="p-offer"><span class="m">Home Depot</span><span class="p-offer-price">$27.00</span></div>
+            <div class="p-offer"><span class="m">Office Depot</span><span class="p-offer-price">$28.99</span></div>
+            <div class="p-offer"><span class="m">Wal-Mart.com</span><span class="p-offer-price">$29.97</span></div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Compare everywhere</div>
+            <div class="p-grid">
+              <a class="p-retailer" href="#">Amazon</a>
+              <a class="p-retailer" href="#">eBay</a>
+              <a class="p-retailer" href="#">AliExpress</a>
+              <a class="p-retailer" href="#">Temu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- EMPTY STATE -->
+  <div class="panel">
+    <p class="label">No product <span class="tag">380px wide · manual entry</span></p>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>popup.html · 380px · no product</span></div>
+      <div class="popup after-pop">
+        <div class="pop-inner">
+          <div class="p-header">
+            <span class="p-logo"><span class="dot"></span>SmartScan</span>
+            <span class="p-status"></span>
+          </div>
+          <div class="p-card">
+            <div class="p-label">No product detected</div>
+            <p class="noProductText">No barcode or title was picked up on this page.</p>
+            <label class="fieldLabel" for="upcInput">Type or paste a UPC / GTIN</label>
+            <div class="upcRow">
+              <input id="upcInput" type="text" inputmode="numeric" autocomplete="off"
+                     placeholder="e.g. 0810119073013" aria-label="UPC or GTIN">
+              <button class="mini">Look up</button>
+            </div>
+            <p class="hint">Also works with a 12/13/14-digit GTIN or an 8-digit EAN.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- UPC-LESS PAGE STATE (title + price, no barcode in page data) -->
+  <div class="panel">
+    <p class="label">No UPC <span class="tag">380px · Garmin-style</span></p>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>popup.html · 380px · no UPC</span></div>
+      <div class="popup after-pop">
+        <div class="pop-inner">
+          <div class="p-header">
+            <span class="p-logo"><span class="dot"></span>SmartScan</span>
+            <span class="p-status">no UPC on this page — searching by title</span>
+          </div>
+
+          <div class="p-savings">🔥 Save $19.00 (14%) — lowest: Walmart</div>
+
+          <div class="p-card">
+            <div class="p-row">
+              <div class="p-thumb"></div>
+              <div>
+                <div class="p-title">Garmin STRIKER 4</div>
+                <div class="p-price">$139.99 on this page</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Prices found <span>(4 cheapest)</span></div>
+            <div class="p-offer lowest"><span class="m">Walmart<span class="p-pill">LOWEST</span></span><span class="p-offer-price">$120.99</span></div>
+            <div class="p-offer"><span class="m">B&H Photo</span><span class="p-offer-price">$128.00</span></div>
+            <div class="p-offer"><span class="m">Amazon</span><span class="p-offer-price">$134.99</span></div>
+            <div class="p-offer"><span class="m">Best Buy</span><span class="p-offer-price">$139.99</span></div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Compare everywhere</div>
+            <div class="p-grid">
+              <a class="p-retailer" href="#">eBay</a>
+              <a class="p-retailer" href="#">Walmart</a>
+              <a class="p-retailer" href="#">Google Shopping</a>
+              <a class="p-retailer" href="#">Amazon</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-label">Type or paste a UPC / GTIN</div>
+            <div class="upcRow">
+              <input type="text" inputmode="numeric" autocomplete="off"
+                     placeholder="e.g. 0810119073013" aria-label="UPC or GTIN">
+              <button class="mini">Look up</button>
+            </div>
+            <p class="hint">Scan the box on a competing listing to get a barcode.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="notes">
+  <h2>What changed</h2>
+  <ol>
+    <li><strong>Width 360 → 380px</strong> — more room for retailer names; matches the modern popup benchmark.</li>
+    <li><strong>Retailer grid gap 7 → 10px</strong> — stops the tight packing visible in the old screenshots.</li>
+    <li><strong>Barcode quiet zone</strong> — white padded container with a crisp border so phone/store scanners read it reliably.</li>
+    <li><strong>Tabular figures</strong> on <code>.price</code> and <code>.offer .p</code> — dollar columns align down the list.</li>
+    <li><strong>LOWEST pill</strong> on the cheapest row (plus the existing green tint) — clearer hierarchy than row color alone.</li>
+    <li><strong>Deeper savings banner</strong> — white text on the coral now clears contrast; the pale peach/coral mix is gone.</li>
+    <li><strong>Loading + copy UX</strong> — three shimmer rows while prices load, and <code>copy UPC</code> resets after ~1.5s (<code>popup.js</code>).</li>
+    <li><strong>Manual UPC entry</strong> — when nothing is detected, type or paste a GTIN and hit Look up (or Enter): it renders the barcode, shows skeletons, then fills offers and retailer links.</li>
+    <li><strong>No empty barcode card</strong> — pages with a title but no UPC (Garmin and many storefronts) now hide the barcode block and show the manual-entry prompt instead of an empty "BARCODE / copy UPC" area. Status reads "no UPC on this page — searching by title".</li>
+    <li><strong>Page price fallback</strong> — if JSON-LD/meta has no price, SmartScan now scrapes the page's price element so the savings banner still works without a UPC.</li>
+    <li><strong>Explain the situation</strong> — opening popup.html directly (not via the extension icon) shows a short "Open in the extension" message instead of silently looking empty.</li>
+  </ol>
+</div>
+
+<p class="foot">SmartScan · popup.html / popup.css / popup.js — recreated locally for comparison</p>
+<p class="note">A static image can't show shimmer animation or the copy reset; those are code-side. The extension popup was not loaded in a real browser profile here.</p>
+
+</body>
+</html>

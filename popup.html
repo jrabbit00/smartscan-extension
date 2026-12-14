@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SmartScan — price compare</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <span class="logo"><span class="dot"></span>SmartScan</span>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="savings" class="savings hidden" style="display:none">
+      <span>🔥</span><span id="savingsText"></span>
+    </div>
+
+    <div id="product" class="card hidden">
+      <div class="row">
+        <img id="pimg" class="thumb" alt="">
+        <div class="meta">
+          <div id="ptitle" class="title"></div>
+          <div id="pprice" class="price"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="barcodeCard" class="card hidden">
+      <div class="barcode-quiet-zone">
+        <div class="card-label">Barcode <button id="copyUpc" class="mini">copy UPC</button></div>
+        <div id="barcodeWrap"><svg id="barcode"></svg></div>
+        <div id="upc" class="upc"></div>
+      </div>
+    </div>
+
+    <div id="offersCard" class="card hidden">
+      <div class="card-label">Prices found <span id="offerCount" class="mini"></span></div>
+      <div id="offers"></div>
+    </div>
+
+    <div id="retailersCard" class="card hidden">
+      <div class="card-label">Compare everywhere</div>
+      <div id="retailers" class="retailer-grid"></div>
+    </div>
+
+    <div id="noProduct" class="card hidden">
+      <div class="card-label">Have the UPC? Generate the barcode</div>
+      <p class="noProductText">This page doesn't include a barcode. Type the UPC/GTIN from the box or label to draw its barcode and look up prices.</p>
+      <label class="fieldLabel" for="upcInput">Type or paste a UPC / GTIN</label>
+      <div class="upcRow">
+        <input id="upcInput" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="e.g. 0810119073013" aria-label="UPC or GTIN">
+        <button id="manualUpc" class="mini">Look up</button>
+      </div>
+      <p class="hint">Also works with a 12/13/14-digit GTIN or an 8-digit EAN.</p>
+    </div>
+  </div>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
