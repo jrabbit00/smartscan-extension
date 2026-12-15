@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartScan popup — store screenshot mock</title>
+<link rel="stylesheet" href="popup.css">
+<style>
+  html, body { margin: 0; padding: 0; width: 380px; overflow: hidden; }
+  body { background: #f4f7f5; }
+  .offer { gap: 6px; }
+  .offer .m { flex: 0 0 auto; }
+  .offer a { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #6b7280; }
+  .offer .p { flex: 0 0 auto; }
+</style>
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <span class="logo"><span class="dot"></span>SmartScan</span>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="savings" class="savings">
+      <span>🔥</span><span id="savingsText">Save $3.00 (11%) — lowest: Walgreens</span>
+    </div>
+
+    <div id="product" class="card">
+      <div class="row">
+        <img id="pimg" class="thumb" src="store-assets/earbuds.jpg" alt="">
+        <div class="meta">
+          <div id="ptitle" class="title">JLab Go Pods ANC True Wireless Earbuds — Black</div>
+          <div id="pprice" class="price">$26.99 on this page</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="barcodeCard" class="card">
+      <div class="barcode-quiet-zone">
+        <div class="card-label">Barcode <button id="copyUpc" class="mini">copy UPC</button></div>
+        <div id="barcodeWrap"><svg id="barcode"></svg></div>
+        <div id="upc" class="upc">0810119073013</div>
+      </div>
+    </div>
+
+    <div id="offersCard" class="card">
+      <div class="card-label">Prices found <span id="offerCount" class="mini">(4 cheapest) · US stores</span></div>
+      <div id="offers">
+        <div class="offer lowest"><span class="m">Walgreens</span><a>JLab Go Pods ANC True Wireless Earbuds</a><span class="p">$23.99</span></div>
+        <div class="offer"><span class="m">Dell.com</span><a>JLab Go Pods ANC True Wireless Earbuds</a><span class="p">$24.99</span></div>
+        <div class="offer"><span class="m">Home Depot</span><a>JLab Go Pods ANC True Wireless Earbuds</a><span class="p">$27.00</span></div>
+        <div class="offer"><span class="m">Office Depot</span><a>JLab Go Pods ANC True Wireless Earbuds</a><span class="p">$28.99</span></div>
+      </div>
+    </div>
+
+    <div id="retailersCard" class="card">
+      <div class="card-label">Compare everywhere</div>
+      <div id="retailers" class="retailer-grid">
+        <a class="retailer-btn">eBay</a>
+        <a class="retailer-btn">Walmart</a>
+        <a class="retailer-btn">Google Shopping</a>
+        <a class="retailer-btn">AliExpress</a>
+        <a class="retailer-btn">Temu</a>
+        <a class="retailer-btn">Amazon</a>
+      </div>
+    </div>
+  </div>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script>
+    JsBarcode('#barcode', '0810119073013', {
+      format: 'EAN13', width: 2, height: 64, displayValue: false, margin: 4,
+      background: '#ffffff', lineColor: '#0f172a'
+    });
+  </script>
+</body>
+</html>
