@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartScan large promotional tile — 1400x560</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1400px; height: 560px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(140deg, #f7fcf9 0%, #e7f8ee 52%, #d0efdf 100%);
+    color: #06452f; position: relative;
+  }
+  .blob { position: absolute; width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,163,78,0.20) 0%, rgba(22,163,78,0.03) 56%, rgba(22,163,78,0) 72%);
+    right: -180px; top: -300px; }
+  .blob2 { position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,74,0.18) 0%, rgba(255,107,74,0) 70%);
+    left: -180px; bottom: -260px; }
+  .wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; gap: 48px; padding: 42px 64px 42px 64px; }
+  .copy { width: 600px; flex: 0 0 600px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 50px; height: 50px; display: block; }
+  .brand span { font-size: 29px; font-weight: 800; letter-spacing: -0.7px; color: #06452f; }
+  .eyebrow { margin-top: 30px; font-size: 13px; font-weight: 800; letter-spacing: 2.1px; text-transform: uppercase; color: #0a8550; }
+  h1 { margin: 12px 0 0; font-size: 70px; line-height: 1.03; letter-spacing: -2.8px; font-weight: 800; color: #043f2a; }
+  h1 em { font-style: normal; color: #0b8f54; }
+  .sub { margin-top: 18px; font-size: 20px; line-height: 1.42; color: #2b5f4b; font-weight: 500; max-width: 540px; }
+  .chips { display: flex; gap: 12px; margin-top: 24px; }
+  .chip { background: rgba(255,255,255,0.72); border: 1px solid rgba(11,107,66,0.16); border-radius: 999px; padding: 8px 15px; font-size: 13.5px; font-weight: 700; color: #0b6b42; display: inline-flex; align-items: center; gap: 7px; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: #16a34e; display: inline-block; }
+  .bottom { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 13px; color: #42705d; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34e; display: inline-block; }
+
+  .card { flex: 1; height: 466px; background: #ffffff; border-radius: 30px; border: 1px solid rgba(6,69,47,0.10);
+    box-shadow: 0 30px 60px rgba(5,78,52,0.20), 0 7px 18px rgba(5,78,52,0.08); padding: 24px 28px 22px;
+    display: flex; flex-direction: column; }
+  .topline { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: #5d8878; }
+  .topline .live { color: #0b8a4f; letter-spacing: 0.6px; display: inline-flex; align-items: center; gap: 6px; }
+  .topline .live i { width: 7px; height: 7px; background: #16a34e; border-radius: 50%; display: inline-block; }
+  .product { display: flex; align-items: center; gap: 18px; padding: 16px 0 18px; border-bottom: 1px solid #e9f0ec; }
+  .product img { width: 86px; height: 86px; object-fit: contain; border-radius: 16px; border: 1px solid #e1eae5; background: #f8faf9; padding: 5px; flex: 0 0 auto; }
+  .product .meta { min-width: 0; }
+  .product .title { font-size: 22px; line-height: 1.22; font-weight: 800; letter-spacing: -0.5px; color: #12281e; }
+  .product .price { margin-top: 5px; font-size: 18px; font-weight: 800; color: #0b8a4f; }
+  .body { flex: 1; display: flex; gap: 26px; padding-top: 18px; min-height: 0; }
+  .bc-col { flex: 0 0 304px; display: flex; flex-direction: column; }
+  .label { font-size: 12.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: #5d8878; }
+  .bc-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 10px; }
+  #barcode { max-width: 100%; height: 110px; }
+  .upc { margin-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 18px; letter-spacing: 1.6px; color: #385749; font-weight: 700; }
+  .upc-note { margin-top: 4px; font-size: 13px; color: #7c9388; }
+  .offers-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 12px; border-radius: 12px; font-size: 17px; margin-top: 7px; }
+  .row .m { font-weight: 700; color: #254737; }
+  .row .p { font-weight: 800; color: #0a7043; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .row.best { background: #e7f7ed; margin-top: 11px; }
+  .row.best .m { color: #06452f; }
+  .row.best .p { color: #06733f; }
+  .save { margin-top: auto; background: linear-gradient(135deg, #e05532 0%, #c93b1e 100%); color: #fff; border-radius: 14px;
+    padding: 13px 10px; font-size: 15.5px; font-weight: 800; text-align: center; white-space: nowrap; box-shadow: 0 8px 16px rgba(201,59,30,0.22); }
+</style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob2"></div>
+  <div class="wrap">
+    <div class="copy">
+      <div class="brand"><img src="icons/icon128.png" alt=""><span>SmartScan</span></div>
+      <div class="eyebrow">Barcode + price compare</div>
+      <h1>Scan the barcode.<br><em>Beat the price.</em></h1>
+      <div class="sub">See a product's UPC or GTIN as a scannable barcode, then compare US prices from other stores — in one click.</div>
+      <div class="chips">
+        <span class="chip"><i></i>Instant barcode</span>
+        <span class="chip"><i></i>US prices</span>
+        <span class="chip"><i></i>Savings banner</span>
+      </div>
+      <div class="bottom"><span class="dot"></span>Free · No account · No tracking</div>
+    </div>
+
+    <div class="card">
+      <div class="topline"><span>SmartScan result</span><span class="live"><i></i>US stores · live</span></div>
+      <div class="product">
+        <img src="store-assets/earbuds.jpg" alt="">
+        <div class="meta">
+          <div class="title">JLab Go Pods ANC True Wireless Earbuds</div>
+          <div class="price">$26.99 on this page</div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="bc-col">
+          <div class="label">Barcode</div>
+          <div class="bc-box">
+            <svg id="barcode"></svg>
+            <div class="upc">0810119073013</div>
+            <div class="upc-note">GTIN-13 · ready to scan</div>
+          </div>
+        </div>
+        <div class="offers-col">
+          <div class="label">Prices found · US stores</div>
+          <div class="row best"><span class="m">Walgreens</span><span class="p">$23.99</span></div>
+          <div class="row"><span class="m">Dell.com</span><span class="p">$24.99</span></div>
+          <div class="row"><span class="m">Home Depot</span><span class="p">$27.00</span></div>
+          <div class="save">🔥 Save $3.00 (11%) at Walgreens</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script>
+    JsBarcode('#barcode', '0810119073013', {
+      format: 'EAN13', width: 2.25, height: 100, displayValue: false, margin: 0,
+      background: '#ffffff', lineColor: '#10231b'
+    });
+  </script>
+</body>
+</html>
