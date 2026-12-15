@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartScan promo tile — 440x280</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 440px; height: 280px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(140deg, #f7fcf9 0%, #e7f8ee 52%, #d3f0df 100%);
+    color: #06452f;
+    position: relative;
+  }
+  .blob {
+    position: absolute; width: 310px; height: 310px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(22,163,78,0.22) 0%, rgba(22,163,78,0.05) 55%, rgba(22,163,78,0) 72%);
+    right: -110px; top: -120px;
+  }
+  .blob2 {
+    position: absolute; width: 230px; height: 230px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,74,0.16) 0%, rgba(255,107,74,0) 70%);
+    left: -100px; bottom: -120px;
+  }
+  .wrap { position: relative; width: 100%; height: 100%; padding: 22px 20px 20px 24px; display: flex; gap: 14px; }
+  .copy { width: 218px; flex: 0 0 218px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand img { width: 30px; height: 30px; display: block; }
+  .brand span { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; color: #06452f; }
+  h1 { margin: 17px 0 0; font-size: 27px; line-height: 1.04; letter-spacing: -0.9px; font-weight: 800; color: #043f2a; }
+  h1 em { font-style: normal; color: #0c8a50; }
+  .sub { margin-top: 10px; font-size: 12.5px; line-height: 1.35; color: #2b5f4b; font-weight: 500; max-width: 200px; }
+  .pill { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #0b6b42; background: rgba(255,255,255,0.7); border: 1px solid rgba(11,107,66,0.16); padding: 5px 8px; border-radius: 999px; }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #16a34e; }
+  .panel {
+    flex: 1; background: #ffffff; border-radius: 18px; border: 1px solid rgba(6,69,47,0.10);
+    box-shadow: 0 14px 30px rgba(5,78,52,0.16), 0 3px 8px rgba(5,78,52,0.07);
+    padding: 12px 13px 11px; display: flex; flex-direction: column; min-width: 0;
+  }
+  .label { font-size: 8.5px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase; color: #5d8878; display: flex; justify-content: space-between; align-items: center; }
+  .label .live { color: #0b8a4f; letter-spacing: 0.4px; font-size: 8px; }
+  .barcode-box { height: 50px; display: flex; align-items: center; justify-content: center; margin-top: 5px; }
+  #barcode { max-width: 100%; height: 46px; }
+  .upc { text-align: center; font-size: 9px; letter-spacing: 1.6px; color: #537065; font-weight: 700; margin-top: 2px; }
+  .divider { height: 1px; background: #edf3ef; margin: 9px 0 7px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 4.5px 5px; border-radius: 7px; font-size: 11px; }
+  .row .m { font-weight: 600; color: #274e3e; }
+  .row .p { font-weight: 800; color: #0a6e43; font-size: 11.5px; }
+  .row.best { background: #e8f8ee; }
+  .row.best .m { color: #06452f; }
+  .row.best .p { color: #04753f; }
+  .save {
+    margin-top: 7px; background: linear-gradient(135deg, #e05532 0%, #c93b1e 100%);
+    color: #fff; border-radius: 9px; padding: 7px 8px; font-size: 10.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 5px 12px rgba(232,80,46,0.25);
+  }
+</style>
+</head>
+<body>
+  <div class="blob"></div>
+  <div class="blob2"></div>
+  <div class="wrap">
+    <div class="copy">
+      <div class="brand">
+        <img src="icons/icon128.png" alt="">
+        <span>SmartScan</span>
+      </div>
+      <h1>Scan the<br>barcode.<br><em>Beat the price.</em></h1>
+      <div class="sub">Instant UPC barcode + US prices from other stores.</div>
+      <div class="pill"><span class="dot"></span>Free · No tracking</div>
+    </div>
+
+    <div class="panel">
+      <div class="label"><span>Barcode</span><span class="live">● LIVE</span></div>
+      <div class="barcode-box"><svg id="barcode"></svg></div>
+      <div class="upc">195950688795</div>
+      <div class="divider"></div>
+      <div class="row best"><span class="m">Walmart</span><span class="p">$1,049.00</span></div>
+      <div class="row"><span class="m">eBay</span><span class="p">$1,061.99</span></div>
+      <div class="row"><span class="m">BackMarket</span><span class="p">$1,143.41</span></div>
+      <div class="save">🔥 Save $100 (9%)</div>
+    </div>
+  </div>
+  <script src="lib/JsBarcode.all.min.js"></script>
+  <script>
+    JsBarcode('#barcode', '195950688795', {
+      format: 'UPC', width: 1.48, height: 44, displayValue: false, margin: 0,
+      background: '#ffffff', lineColor: '#10231b'
+    });
+  </script>
+</body>
+</html>
