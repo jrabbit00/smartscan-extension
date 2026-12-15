@@ -1,0 +1,31 @@
+1
+00:00:00,400 --> 00:00:01,500
+Meet SmartScan.
+
+2
+00:00:01,500 --> 00:00:03,640
+Scan the barcode. Beat the price.
+
+3
+00:00:03,900 --> 00:00:06,770
+Click the SmartScan icon on any product page.
+
+4
+00:00:07,300 --> 00:00:10,500
+It turns the product's UPC into a scannable barcode.
+
+5
+00:00:10,750 --> 00:00:12,970
+Works even when the page doesn't show one.
+
+6
+00:00:13,300 --> 00:00:18,640
+Then it compares prices from US stores, cheapest first, and calculates your savings.
+
+7
+00:00:19,200 --> 00:00:22,780
+Jump straight to Amazon, eBay, Walmart, and more.
+
+8
+00:00:24,000 --> 00:00:29,800
+SmartScan. Scan the barcode. Beat the price. Free, no account, no tracking.

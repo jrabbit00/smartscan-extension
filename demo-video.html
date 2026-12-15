@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartScan 30-second demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #eef6f1; color: #0b2c20; position: relative;
+  }
+
+  /* ---------- Intro / outro ---------- */
+  .cover {
+    position: absolute; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #03261a 0%, #064b33 46%, #0a6f49 100%);
+    color: #fff; text-align: center;
+  }
+  .cover .glow { position: absolute; width: 820px; height: 820px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(40,205,122,0.26) 0%, rgba(40,205,122,0) 68%); right: -260px; top: -420px; }
+  .cover .glow2 { position: absolute; width: 620px; height: 620px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,74,0.20) 0%, rgba(255,107,74,0) 70%); left: -240px; bottom: -320px; }
+  .cover-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .cover .brandrow { display: flex; align-items: center; gap: 13px; margin-bottom: 34px; }
+  .cover .brandrow img { width: 58px; height: 58px; }
+  .cover .brandrow span { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; }
+  .cover h1 { margin: 0; font-size: 76px; line-height: 1.04; font-weight: 800; letter-spacing: -3px; color: #fff; }
+  .cover h1 em { font-style: normal; color: #7ce0b0; }
+  .cover p { margin: 24px 0 0; font-size: 22px; font-weight: 650; color: rgba(232,255,243,0.93); letter-spacing: 0.2px; }
+  .cover .pills { margin-top: 32px; display: flex; gap: 12px; justify-content: center; }
+  .cover .pills span { font-size: 14px; font-weight: 700; color: #d9ffed; background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 15px; }
+
+  #intro { animation: introOut 30s linear both; }
+  @keyframes introOut {
+    0%, 7.6% { opacity: 1; }
+    9.6%, 100% { opacity: 0; visibility: hidden; }
+  }
+  #outro { animation: outroIn 30s linear both; }
+  @keyframes outroIn {
+    0%, 80.6% { opacity: 0; visibility: hidden; }
+    84.4%, 100% { opacity: 1; visibility: visible; }
+  }
+
+  /* ---------- Main app ---------- */
+  #app { position: absolute; inset: 0; opacity: 0; animation: appIn 30s linear both; }
+  @keyframes appIn {
+    0%, 8.3% { opacity: 0; }
+    10.2%, 100% { opacity: 1; }
+  }
+
+  .browser {
+    position: absolute; left: 18px; top: 18px; width: 1244px; height: 684px; background: #fff;
+    border-radius: 18px; overflow: hidden; border: 1px solid rgba(6,69,47,0.12);
+    box-shadow: 0 30px 80px rgba(3,38,26,0.32);
+  }
+  .chrome { height: 46px; background: #e8eeea; border-bottom: 1px solid #d6e0da; display: flex; align-items: center; padding: 0 14px; gap: 12px; }
+  .lights { display: flex; gap: 7px; flex: 0 0 auto; }
+  .lights i { display: block; width: 10px; height: 10px; border-radius: 50%; }
+  .lights i:nth-child(1) { background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .tab { flex: 0 0 224px; height: 31px; align-self: flex-end; background: #f8faf9; border: 1px solid #d6e0da; border-bottom: 0;
+    border-radius: 9px 9px 0 0; display: flex; align-items: center; padding: 0 12px; font-size: 11.5px; color: #31473b; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .url { flex: 1; height: 29px; min-width: 0; background: #f8faf9; border: 1px solid #d6e0da; border-radius: 999px; display: flex; align-items: center; padding: 0 12px; gap: 7px; font-size: 11.5px; color: #5d7668; }
+  .url .lock { color: #2f8d60; font-size: 11px; }
+  .toolbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; margin-left: 3px; }
+  .extbtn { position: relative; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.55); border: 1px solid rgba(6,69,47,0.10); }
+  .extbtn img { width: 22px; height: 22px; display: block; }
+
+  .page { position: absolute; left: 0; top: 46px; width: 100%; height: 638px; background: #fff; padding: 26px 36px; }
+  .crumbs { font-size: 12px; color: #819188; margin-bottom: 14px; }
+  .product { display: flex; gap: 28px; width: 820px; }
+  .photo { width: 286px; height: 286px; border-radius: 17px; border: 1px solid #e1eae5; background: #fbfcfb; padding: 15px; flex: 0 0 auto; }
+  .photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .info { padding-top: 2px; min-width: 0; }
+  .info h2 { margin: 0; font-size: 31px; line-height: 1.15; letter-spacing: -0.8px; font-weight: 800; color: #13271d; max-width: 490px; }
+  .stars { margin-top: 9px; font-size: 12.5px; color: #7d8e84; }
+  .stars b { color: #f0a020; letter-spacing: 1px; }
+  .price { margin-top: 18px; display: flex; align-items: baseline; gap: 10px; }
+  .price strong { font-size: 42px; letter-spacing: -1.2px; color: #0b8a4f; }
+  .price s { font-size: 14px; color: #9aa9a0; }
+  .stock { margin-top: 5px; font-size: 13px; color: #3f8463; font-weight: 650; }
+  .meta { margin-top: 15px; font-size: 12.2px; color: #708177; line-height: 1.65; }
+  .meta b { color: #31463a; }
+  .cart { margin-top: 17px; display: inline-block; background: #0d7d4c; color: #fff; border-radius: 999px; padding: 10px 20px; font-size: 13.5px; font-weight: 800; }
+  .extra { margin-top: 25px; width: 820px; border-top: 1px solid #edf2ef; padding-top: 15px; display: flex; gap: 32px; }
+  .extra div { font-size: 11.5px; line-height: 1.45; color: #76877e; }
+  .extra b { display: block; color: #2f473a; font-size: 12px; margin-bottom: 2px; }
+  .reviews { margin-top: 22px; width: 820px; border-top: 1px solid #edf2ef; padding-top: 13px; }
+  .reviews > b { display: block; font-size: 13px; color: #2f473a; margin-bottom: 10px; }
+  .reviews-grid { display: flex; gap: 16px; }
+  .review { width: 262px; background: #f8faf9; border: 1px solid #edf2ef; border-radius: 12px; padding: 11px 13px; display: flex; gap: 10px; align-items: flex-start; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: #dff3e7; color: #0b7b47; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .review strong { display: block; font-size: 11.5px; color: #2f473a; margin-bottom: 2px; }
+  .review p { margin: 0; font-size: 10.8px; line-height: 1.38; color: #74867c; }
+
+  /* ---------- Popup ---------- */
+  .popup-wrap {
+    position: absolute; right: 18px; top: 55px; width: 312px; height: 604px; border-radius: 18px; overflow: hidden;
+    background: #f4f7f5; border: 1px solid rgba(9,44,31,0.10);
+    box-shadow: 0 24px 48px rgba(11,35,25,0.30), 0 4px 12px rgba(11,35,25,0.18);
+    opacity: 0; animation: popupIn 30s linear both;
+  }
+  @keyframes popupIn {
+    0%, 17.1% { opacity: 0; transform: translateX(42px) scale(0.97); }
+    20.8%, 100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  .popup-wrap iframe { width: 380px; height: 736px; border: 0; transform: scale(0.82); transform-origin: top left; display: block; background: #f4f7f5; }
+
+  .spot { position: absolute; left: 5px; right: 5px; border: 3px solid #ff6b4a; border-radius: 15px;
+    box-shadow: 0 0 0 5px rgba(255,107,74,0.18), 0 0 22px rgba(255,107,74,0.36); opacity: 0; z-index: 10; }
+  .spot-label { position: absolute; top: -14px; left: 10px; background: #ff6b4a; color: #fff; font-size: 9px; letter-spacing: 0.8px;
+    font-weight: 800; padding: 3px 7px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,0.18); }
+  .spot-barcode { top: 153px; height: 159px; animation: spotBarcode 30s linear both; }
+  @keyframes spotBarcode {
+    0%, 22.8% { opacity: 0; }
+    24.6%, 39.4% { opacity: 1; }
+    41.2%, 100% { opacity: 0; }
+  }
+  .spot-save { top: 32px; height: 45px; animation: spotSave 30s linear both; }
+  @keyframes spotSave {
+    0%, 43.3% { opacity: 0; }
+    45.1%, 59.3% { opacity: 1; }
+    61.0%, 100% { opacity: 0; }
+  }
+  .spot-offers { top: 309px; height: 160px; animation: spotOffers 30s linear both; }
+  @keyframes spotOffers {
+    0%, 44.8% { opacity: 0; }
+    46.6%, 59.6% { opacity: 1; }
+    61.4%, 100% { opacity: 0; }
+  }
+  .spot-retail { top: 464px; height: 144px; animation: spotRetail 30s linear both; }
+  @keyframes spotRetail {
+    0%, 63.7% { opacity: 0; }
+    65.5%, 78.2% { opacity: 1; }
+    80.0%, 100% { opacity: 0; }
+  }
+  .scanline { position: absolute; left: 24px; width: 264px; height: 3px; border-radius: 2px; z-index: 11; opacity: 0;
+    background: linear-gradient(90deg, rgba(22,163,78,0) 0%, #16a34e 18%, #58e89b 50%, #16a34e 82%, rgba(22,163,78,0) 100%);
+    box-shadow: 0 0 12px rgba(22,163,78,0.85);
+    animation: scanLine 30s linear both; }
+  @keyframes scanLine {
+    0%, 24.5% { opacity: 0; top: 168px; }
+    25.2% { opacity: 1; top: 168px; }
+    27.0% { top: 300px; }
+    29.2% { top: 168px; }
+    31.3% { top: 300px; }
+    33.4% { top: 168px; }
+    35.5% { top: 300px; }
+    37.6% { top: 168px; }
+    39.4% { top: 300px; }
+    40.2%, 100% { opacity: 0; top: 300px; }
+  }
+
+  /* ---------- Cursor ---------- */
+  .cursor { position: absolute; left: 0; top: 0; z-index: 90; width: 28px; height: 32px; transform-origin: 4px 2px;
+    animation: cursorMove 30s linear both; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.28)); opacity: 0; }
+  @keyframes cursorMove {
+    0%, 9.4% { opacity: 0; transform: translate(790px, 560px) scale(1); }
+    10.4% { opacity: 1; transform: translate(790px, 560px) scale(1); }
+    15.5% { opacity: 1; transform: translate(1222px, 36px) scale(1); }
+    16.1% { opacity: 1; transform: translate(1222px, 36px) scale(0.82); }
+    17.0% { opacity: 1; transform: translate(1222px, 36px) scale(1); }
+    18.6%, 100% { opacity: 0; transform: translate(1222px, 36px) scale(1); }
+  }
+  .clickring { position: absolute; left: 1226px; top: 41px; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    border: 2px solid #ff6b4a; z-index: 89; opacity: 0; animation: clickRing 30s linear both; pointer-events: none; }
+  @keyframes clickRing {
+    0%, 16.4% { opacity: 0; transform: scale(0.4); }
+    17.4% { opacity: 0.95; transform: scale(0.55); }
+    19.9%, 100% { opacity: 0; transform: scale(2.2); }
+  }
+
+  /* ---------- Captions ---------- */
+  .cap { position: absolute; left: 80px; bottom: 42px; z-index: 80; max-width: 700px; background: rgba(4,49,34,0.92);
+    color: #fff; border-radius: 16px; padding: 15px 22px; font-size: 23px; line-height: 1.28; font-weight: 700; letter-spacing: -0.2px;
+    box-shadow: 0 12px 30px rgba(2,30,20,0.28); border: 1px solid rgba(124,224,176,0.20); opacity: 0;
+    display: flex; align-items: center; gap: 12px; }
+  .cap::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #7ce0b0; flex: 0 0 auto; }
+  .cap1 { animation: cap1 30s linear both; }
+  .cap2 { animation: cap2 30s linear both; }
+  .cap3 { animation: cap3 30s linear both; }
+  .cap4 { animation: cap4 30s linear both; }
+  @keyframes cap1 { 0%, 10.3% { opacity: 0; } 12.2%, 22.5% { opacity: 1; } 24.0%, 100% { opacity: 0; } }
+  @keyframes cap2 { 0%, 24.4% { opacity: 0; } 26.2%, 39.8% { opacity: 1; } 41.4%, 100% { opacity: 0; } }
+  @keyframes cap3 { 0%, 42.4% { opacity: 0; } 44.3%, 59.8% { opacity: 1; } 61.4%, 100% { opacity: 0; } }
+  @keyframes cap4 { 0%, 62.4% { opacity: 0; } 64.2%, 78.1% { opacity: 1; } 79.6%, 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+  <div id="app">
+    <div class="browser">
+      <div class="chrome">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="tab">JLab Go Pods ANC — Earbuds</div>
+        <div class="url"><span class="lock">◆</span> shop.example.com/audio/jlab-go-pods-anc</div>
+        <div class="toolbar">
+          <div class="extbtn"><img src="icons/icon128.png" alt=""></div>
+        </div>
+      </div>
+      <div class="page">
+        <div class="crumbs">Home / Audio / Wireless Earbuds / JLab Go Pods ANC</div>
+        <div class="product">
+          <div class="photo"><img src="store-assets/earbuds.jpg" alt=""></div>
+          <div class="info">
+            <h2>JLab Go Pods ANC True Wireless Earbuds — Black</h2>
+            <div class="stars"><b>★★★★★</b> 4.5 · 7,226 ratings</div>
+            <div class="price"><strong>$26.99</strong><s>was $31.99</s></div>
+            <div class="stock">● In stock · Ships free</div>
+            <div class="meta"><b>UPC</b> 0810119073013<br><b>Model</b> EBGOPODSRBLK124<br><b>Color</b> Black</div>
+            <div class="cart">Add to cart</div>
+          </div>
+        </div>
+        <div class="extra">
+          <div><b>Active noise cancellation</b>24-hour battery with case</div>
+          <div><b>Bluetooth 5.4</b>Fast pairing and touch controls</div>
+          <div><b>Free returns</b>30-day no-hassle policy</div>
+        </div>
+        <div class="reviews">
+          <b>Customer reviews</b>
+          <div class="reviews-grid">
+            <div class="review"><span class="avatar">A</span><div><strong>Great value</strong><p>Clear sound and the case keeps a charge all week.</p></div></div>
+            <div class="review"><span class="avatar">M</span><div><strong>Comfortable fit</strong><p>Stays put at the gym and the noise cancelling works.</p></div></div>
+            <div class="review"><span class="avatar">J</span><div><strong>Easy pairing</strong><p>Connected instantly and the touch controls are simple.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-wrap">
+        <iframe src="store-popup.html" scrolling="no"></iframe>
+        <div class="spot spot-barcode"><span class="spot-label">BARCODE</span></div>
+        <div class="spot spot-save"><span class="spot-label">YOUR SAVINGS</span></div>
+        <div class="spot spot-offers"><span class="spot-label">US PRICES</span></div>
+        <div class="spot spot-retail"><span class="spot-label">COMPARE EVERYWHERE</span></div>
+        <div class="scanline"></div>
+      </div>
+
+      <div class="cap cap1">Click SmartScan on any product page.</div>
+      <div class="cap cap2">Get a scannable barcode from the product's UPC/GTIN.</div>
+      <div class="cap cap3">US prices sorted cheapest-first — savings calculated.</div>
+      <div class="cap cap4">Jump to Amazon, eBay, Walmart &amp; more.</div>
+    </div>
+
+    <div class="clickring"></div>
+    <svg class="cursor" viewBox="0 0 28 32" aria-hidden="true">
+      <path d="M4 2 L4 25 L10.8 19.4 L15.4 29.5 L19.5 27.6 L14.8 17.6 L23.5 17.2 Z" fill="#ffffff" stroke="#0b1f17" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div id="intro" class="cover">
+    <div class="glow"></div><div class="glow2"></div>
+    <div class="cover-inner">
+      <div class="brandrow"><img src="icons/icon128.png" alt=""><span>SmartScan</span></div>
+      <h1>See the barcode.<br><em>Beat the price.</em></h1>
+      <p>30-second demo</p>
+    </div>
+  </div>
+
+  <div id="outro" class="cover">
+    <div class="glow"></div><div class="glow2"></div>
+    <div class="cover-inner">
+      <div class="brandrow"><img src="icons/icon128.png" alt=""><span>SmartScan</span></div>
+      <h1>Scan. Compare.<br><em>Save.</em></h1>
+      <p>Free · No account · No tracking</p>
+      <div class="pills"><span>Instant barcode</span><span>US prices</span><span>One-click compare</span></div>
+    </div>
+  </div>
+
+</body>
+</html>
