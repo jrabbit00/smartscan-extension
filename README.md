@@ -1,46 +1,64 @@
-# SmartScan — v0.2.0
+# SmartScan — v0.2.1
 
 **One job:** put a scannable barcode for a product on screen, and show where that same product is cheaper.
 
-Scan any product page → get its scannable barcode + UPC → compare prices across retailers.
+Scan any product page → get its scannable barcode + UPC → compare prices across US retailers.
 
-## Features (this build)
+![SmartScan screenshot](screenshot-1.png)
+
+## Install
+
+| Browser | Store link |
+|---|---|
+| **Chrome** | https://chromewebstore.google.com/detail/eollakikekoeefahhnepokcffdabkgap |
+| **Edge** | *Submitted — link pending review* |
+| **Firefox** | *Submitted — link pending review* |
+| **Opera** | *Submitted — link pending review* |
+
+**Live demo:** https://jrabbit00.github.io/smartscan-extension/demo.html
+**Privacy policy:** https://jrabbit00.github.io/smartscan-extension/privacy.html
+**License:** MIT — https://github.com/jrabbit00/smartscan-extension/blob/main/LICENSE
+
+## Features
 - **Auto product detection** on any site via schema.org JSON-LD, meta tags, and body scan (UPC/GTIN 8/12/13/14)
 - **Scannable barcode** (UPC-A / EAN-13 / EAN-8) rendered locally — show your phone or screen to any store scanner
 - **Copyable UPC number**
-- **Live price comparison** via UPCitemdb (keyless trial: ~100 lookups/day, no signup needed)
+- **Live price comparison** via UPCitemdb (keyless trial: ~100 lookups/day) and Bing Shopping US offers
+- **Savings banner** — highlights the lowest price and calculates how much you save
 - **One-click retailer search**: eBay, Walmart, Google Shopping, AliExpress, Temu, Amazon
 - **Right-click → copy UPC** on any page
+- **Minimal permissions** — `activeTab` only; no `<all_urls>` access, no tracking, no account
 
-## Install (dev mode, 2 minutes, free)
-1. Open Chrome → go to `chrome://extensions`
-2. Turn on **Developer mode** (top right)
-3. Click **Load unpacked** → select the `smartscan` folder on the Desktop
-4. Pin SmartScan to the toolbar
-5. Open any product page (e.g. a Home Depot or eBay item) → click the SmartScan icon
+## Install from source (dev mode, 2 minutes)
+
+```bash
+git clone https://github.com/jrabbit00/smartscan-extension.git
+# Chrome/Edge/Opera: open chrome://extensions, enable Developer mode, Load unpacked → select the folder
+# Firefox: about:debugging → This Firefox → Load Temporary Add-on → select manifest.json (use the firefox/ folder)
+```
 
 ## Optional upgrades (add keys in `config.js`)
 - **UPCitemdb free key** (1000 lookups/day instead of 100): sign up at upcitemdb.com → paste into `config.js`
 - **eBay Browse API** (live price + sold-price data): developer.ebay.com
-- **Affiliate links**: eBay Partner Network (ebaypartnernetwork.com), AliExpress, Temu — swap the retailer search URLs in `popup.js` for your affiliate/tracking versions once approved
+- **Affiliate links**: eBay Partner Network, AliExpress, Temu — swap the retailer search URLs in `popup.js` for your affiliate versions once approved
 
 ## Roadmap
 - v0.2: eBay Browse API sold prices + "Flip Mode" (market value, suggested offer, margin)
 - v0.3: Price-drop watchlist (5 items free)
-- v1.0: Chrome Web Store submission ($5 one-time fee) + affiliate links live
+- v1.0: affiliate links live + Flip Mode subscription
 
 ## Monetization plan
-1. Affiliate commissions on outbound clicks (eBay, AliExpress, Temu first — same-day approval)
+1. Affiliate commissions on outbound clicks (eBay, AliExpress, Temu)
 2. Flip Mode subscription for resellers ($10–20/mo)
 3. Price-alert premium later
 
 ## Files
-- `manifest.json` — Chrome extension manifest (MV3)
-- `content.js` — product detection on pages
+- `manifest.json` — Manifest V3 (activeTab, scripting, storage, contextMenus)
+- `content.js` — product detection on pages (injected on demand after the user clicks SmartScan)
 - `popup.html` / `popup.css` / `popup.js` — the UI
-- `background.js` — right-click menu
-- `config.js` — API keys (all optional)
-- `lib/JsBarcode.all.min.js` — barcode rendering (bundled, offline)
-- `icons/` — placeholder icons (replace before store submission)
-
-**Privacy policy:** https://jrabbit00.github.io/smartscan-extension/privacy.html
+- `background.js` — right-click "copy product UPC" action
+- `config.js` — optional API keys
+- `lib/JsBarcode.all.min.js` — barcode rendering (vendored, MIT, offline)
+- `icons/` — 16/48/128 (+ 64 master) icons
+- `firefox/` — Firefox-compatible manifest copy
+- `smartscan-v0.2.1.zip` — store upload package
