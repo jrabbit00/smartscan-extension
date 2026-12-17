@@ -47,6 +47,26 @@ git clone https://github.com/jrabbit00/smartscan-extension.git
 - v0.3: Price-drop watchlist (5 items free)
 - v1.0: affiliate links live + Flip Mode subscription
 
+### Companion app (after SmartScan proves traction)
+
+**Idea:** a phone scanner that pairs with the extension — extension handles desktop product pages, the app handles in-store shelves (phone camera → UPC → same price compare).
+
+**App v1 scope**
+- Camera barcode scan (UPC/EAN) → same lookup + price comparison as the extension
+- "Scan list" / saved items — sync with the extension via a 6-character code or share link (no account required)
+- Deep link: `smartscan.app/scan?upc=<UPC>` → opens the app, falls back to web
+
+**Build path (cheapest → hardest)**
+1. **PWA first** (free, no store) — reuse the extension's lookup logic; camera via `getUserMedia` + `BarcodeDetector`. Works on iPhone + Android from a URL, and is the "link to" target for the extension.
+2. **Android wrapper** — Capacitor or Trusted Web Activity wrapping the PWA ($25 one-time Play fee; 12-tester / 14-day closed test required for new personal accounts).
+3. **iOS** — only if numbers justify the $99/yr Apple Developer fee + Xcode work; same Capacitor project.
+
+**Linking**
+- Extension popup gets a "Scan with phone" button → shows a QR of the current UPC or a share link (no backend needed for the link itself).
+- Sync list: serverless free tier (Firebase / Supabase) or a share code that encodes the item — zero hosting cost at this scale.
+
+**Trigger to start:** only after extension installs show real traction.
+
 ## Monetization plan
 1. Affiliate commissions on outbound clicks (eBay, AliExpress, Temu)
 2. Flip Mode subscription for resellers ($10–20/mo)
