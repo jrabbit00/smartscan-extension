@@ -1,8 +1,8 @@
 # SmartScan — Privacy Policy
 
-**Last updated: December 14, 2026**
+**Last updated: December 17, 2026**
 
-SmartScan ("the Extension") is a browser extension for Chrome and Microsoft Edge that shows a
+SmartScan ("the Extension") is a browser extension for Chrome, Microsoft Edge, and Opera that shows a
 scannable barcode/UPC for a product on the page you are viewing and compares that product's
 price at US retailers. This policy explains what data the Extension handles.
 
