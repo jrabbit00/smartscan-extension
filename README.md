@@ -12,7 +12,7 @@ Scan any product page → get its scannable barcode + UPC → compare prices acr
 |---|---|
 | **Chrome** | https://chromewebstore.google.com/detail/eollakikekoeefahhnepokcffdabkgap |
 | **Edge** | *Submitted — link pending review* |
-| **Firefox** | *Submitted — link pending review* |
+| **Firefox** | https://addons.mozilla.org/en-US/firefox/addon/smartscan/ |
 | **Opera** | *Submitted — link pending review* |
 
 **Live demo:** https://jrabbit00.github.io/smartscan-extension/demo.html
